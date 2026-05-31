@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log
+.env
+.git
+.gitignore
+*.md
+!README.md
+test_output.txt
+validation_test.js
+validation_test_v3.js
+icing_simulation.db
+data/
+*.db
+.DS_Store

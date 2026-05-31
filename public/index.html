@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>风力机叶片结冰模拟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>风力机叶片结冰模拟</h1>
+      <p class="subtitle">Wind Turbine Blade Icing Simulation</p>
+    </header>
+
+    <div class="main-content">
+      <div class="canvas-container">
+        <canvas id="simulationCanvas" width="900" height="500"></canvas>
+        <div class="canvas-overlay">
+          <div class="overlay-item">
+            <span class="label">模拟时间:</span>
+            <span id="simTime">0.0</span> s
+          </div>
+          <div class="overlay-item">
+            <span class="label">冰质量:</span>
+            <span id="iceMass">0.00</span> kg
+          </div>
+          <div class="overlay-item">
+            <span class="label">结冰速率:</span>
+            <span id="icingRate">0.00</span> g/s
+          </div>
+        </div>
+      </div>
+
+      <div class="control-panel">
+        <div class="control-group">
+          <h3>气象参数</h3>
+          <div class="slider-control">
+            <label>风速: <span id="windSpeedValue">10.0</span> m/s</label>
+            <input type="range" id="windSpeed" min="0" max="30" step="0.5" value="10">
+          </div>
+          <div class="slider-control">
+            <label>温度: <span id="temperatureValue">-5.0</span> °C</label>
+            <input type="range" id="temperature" min="-20" max="5" step="0.5" value="-5">
+          </div>
+          <div class="slider-control">
+            <label>液态水含量: <span id="lwcValue">0.30</span> g/m³</label>
+            <input type="range" id="lwc" min="0" max="1.0" step="0.05" value="0.3">
+          </div>
+          <div class="slider-control">
+            <label>水滴直径: <span id="mvdValue">20</span> μm</label>
+            <input type="range" id="mvd" min="5" max="50" step="1" value="20">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>模拟控制</h3>
+          <div class="control-group">
+            <label>攻角: <span id="angleValue">5.0</span>°</label>
+            <input type="range" id="angleOfAttack" min="-15" max="20" step="0.5" value="5">
+          </div>
+          <div class="control-group">
+            <label>模拟速度: <span id="speedValue">1.0</span>x</label>
+            <input type="range" id="simSpeed" min="0.1" max="5" step="0.1" value="1">
+          </div>
+          <div class="button-row">
+            <button id="startBtn" class="btn btn-primary">开始模拟</button>
+            <button id="pauseBtn" class="btn btn-warning">暂停</button>
+            <button id="resetBtn" class="btn btn-danger">重置</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>气动性能</h3>
+          <div class="performance-display">
+            <div class="perf-item">
+              <span class="perf-label">升力系数</span>
+              <div class="perf-bar-container">
+                <div class="perf-bar lift-bar" id="liftBar"></div>
+              </div>
+              <span class="perf-value" id="liftValue">0.000</span>
+            </div>
+            <div class="perf-item">
+              <span class="perf-label">阻力系数</span>
+              <div class="perf-bar-container">
+                <div class="perf-bar drag-bar" id="dragBar"></div>
+              </div>
+              <span class="perf-value" id="dragValue">0.000</span>
+            </div>
+            <div class="perf-item">
+              <span class="perf-label">升阻比</span>
+              <div class="perf-bar-container">
+                <div class="perf-bar ratio-bar" id="ratioBar"></div>
+              </div>
+              <span class="perf-value" id="ratioValue">0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>数据管理</h3>
+          <div class="button-row">
+            <button id="saveSnapshotBtn" class="btn btn-success">保存快照</button>
+            <button id="loadSnapshotsBtn" class="btn btn-info">查看快照</button>
+          </div>
+          <div id="snapshotList" class="snapshot-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-label">当前气象ID:</span>
+        <span id="currentWeatherId">-</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">状态:</span>
+        <span id="statusText">就绪</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">过冷水滴:</span>
+        <span id="dropletCount">0</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="snapshotModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>冰形快照历史</h2>
+        <button class="close-btn" id="closeModal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <div class="loading">加载中...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="multiphase_models.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

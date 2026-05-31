@@ -1,0 +1,15 @@
+{
+  "name": "wind-turbine-icing-simulation",
+  "version": "1.0.0",
+  "description": "风力机叶片结冰模拟全栈应用",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "cors": "^2.8.5"
+  }
+}

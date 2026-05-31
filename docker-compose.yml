@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  wind-turbine-icing-sim:
+    build: .
+    container_name: wind-turbine-icing-simulator
+    ports:
+      - "3002:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    volumes:
+      - icing-data:/app/data
+    restart: unless-stopped
+    networks:
+      - icing-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/weather').then(r=>process.exit(r.ok?0:1)).catch(e=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  icing-data:
+    driver: local
+
+networks:
+  icing-net:
+    driver: bridge
